@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+    --card: 350 100% 98%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 354 80% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 30% 96%;
+    --secondary-foreground: 354 60% 30%;
+    --muted: 350 20% 96%;
+    --muted-foreground: 0 6% 42%;
+    --accent: 350 85% 95%;
+    --accent-foreground: 354 75% 36%;
+    --destructive: 12 84% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 20% 89%;
+    --input: 350 20% 89%;
+    --ring: 354 80% 46%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 96%;
+    --card: 350 45% 12%;
+    --card-foreground: 0 0% 96%;
+    --popover: 350 30% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 354 90% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 350 25% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 350 20% 14%;
+    --muted-foreground: 350 10% 66%;
+    --accent: 352 45% 20%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 12 88% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 350 30% 20%;
+    --input: 350 30% 20%;
+    --ring: 354 90% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+@layer utilities {
+  .shadow-glow {
+    box-shadow: 0 8px 30px -8px hsl(var(--primary) / 0.35);
+  }
+  .shadow-glow-lg {
+    box-shadow: 0 20px 60px -15px hsl(var(--primary) / 0.45);
+  }
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+.animate-shimmer {
+  animation: shimmer 1.6s infinite;
+}
