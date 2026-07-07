@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { stripe } from "@/lib/stripe";
+import { getStripeClient } from "@/lib/stripe";
 
 export async function POST() {
   const session = await getServerSession(authOptions);
@@ -16,7 +16,7 @@ export async function POST() {
 
   const appUrl = process.env.NEXTAUTH_URL ?? "http://localhost:3000";
 
-  const portalSession = await stripe.billingPortal.sessions.create({
+  const portalSession = await getStripeClient().billingPortal.sessions.create({
     customer: user.stripeCustomerId,
     return_url: `${appUrl}/pricing`,
   });

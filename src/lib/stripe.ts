@@ -1,6 +1,19 @@
 import Stripe from "stripe";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
+// Constructed lazily (not at module load time) so a missing STRIPE_SECRET_KEY can't crash
+// `next build` — Next.js imports route handlers during build to collect page data, and
+// `new Stripe(undefined)` throws immediately, which would fail the whole build otherwise.
+let stripeClient: Stripe | null = null;
+
+export function getStripeClient(): Stripe {
+  if (!stripeClient) {
+    if (!process.env.STRIPE_SECRET_KEY) {
+      throw new Error("STRIPE_SECRET_KEY is not set");
+    }
+    stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY);
+  }
+  return stripeClient;
+}
 
 export type PlanKey = "WEEKLY" | "MONTHLY" | "YEARLY";
 

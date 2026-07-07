@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { db } from "@/lib/db";
-import { stripe, getPriceId, type PlanKey } from "@/lib/stripe";
+import { getStripeClient, getPriceId, type PlanKey } from "@/lib/stripe";
 
 const VALID_PLANS: PlanKey[] = ["WEEKLY", "MONTHLY", "YEARLY"];
 
@@ -21,6 +21,8 @@ export async function POST(req: Request) {
 
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) return NextResponse.json({ error: "User not found" }, { status: 404 });
+
+  const stripe = getStripeClient();
 
   let customerId = user.stripeCustomerId;
   if (!customerId) {

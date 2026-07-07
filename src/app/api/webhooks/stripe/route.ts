@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { stripe, getPlanFromPriceId } from "@/lib/stripe";
+import { getStripeClient, getPlanFromPriceId } from "@/lib/stripe";
 import { db } from "@/lib/db";
 
 async function syncSubscription(subscription: Stripe.Subscription) {
@@ -34,6 +34,7 @@ export async function POST(req: Request) {
   }
 
   const rawBody = await req.text();
+  const stripe = getStripeClient();
 
   let event: Stripe.Event;
   try {
